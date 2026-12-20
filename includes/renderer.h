@@ -27,7 +27,6 @@ typedef struct renderobject {
     float amountOfVertices;
     float amountOfIndices;
     float rotationAngle;
-    resourcetype_t texture;
 } renderobject_t;
 
 #define RADIAN(x) (x * (M_PI / 180.0f))
@@ -40,20 +39,18 @@ void rndr_begin();
 void rndr_end();
 void rndr_begin_3d(camera_t* camera);
 void rndr_end_3d();
-void rndr_draw_vertices_with_indices_3d(renderobject_t* object);
-void rndr_draw_vertices_3d(renderobject_t* object);
-shandle_t rndr_load_texture(const char* path);
+void rndr_draw_vertices_with_indices_3d(renderobject_t* object, vhandle_t textureID);
+void rndr_draw_vertices_3d(renderobject_t* object, vhandle_t textureID);
+vhandle_t rndr_load_texture(const uint8_t* data, int width, int height);
+void rndr_unload_texture(vhandle_t textureID);
 void rndr_start_texture_array_loading();
 bool rndr_load_texture_to_texture_array(const char* path, unsigned int index);
 void rndr_end_texture_array_loading();
-void rndr_unload_texture(shandle_t textureID);
 void rndr_destroy();
 
-void rndr_draw_cube_ex(vec3_t position, vec3_t scale, vec3_t rotation, float rotationAngle, resourcetype_t texture[]);
-void rndr_draw_cube(vec3_t position, vec3_t scale, vec3_t rotation, float rotationAngle, resourcetype_t texture);
-void rndr_draw_texture(vec3_t position, vec3_t scale, vec3_t rotation, float rotationAngle, resourcetype_t texture);
-void rndr_draw_texture2(vec3_t position, vec3_t scale, vec3_t rotation, float rotationAngle, resourcetype_t texture);
-
+void rndr_draw_cube(vec3_t position, vec3_t scale, vec3_t rotation, float rotationAngle, atlas_t atlas, atlasloc_t location[]);
+void rndr_draw_texture(vec3_t position, vec3_t scale, vec3_t rotation, float rotationAngle, atlas_t atlas, atlasloc_t location);
+void rndr_draw_texture2(vec3_t position, vec3_t scale, vec3_t rotation, float rotationAngle, atlas_t atlas, atlasloc_t location);
 
 
 

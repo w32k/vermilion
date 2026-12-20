@@ -22,7 +22,7 @@
 #define DEBUG_INFO(message, ...) printf("[INFO] (%s:%d) " message, __FILE__, __LINE__, ##__VA_ARGS__)
 #define DEBUG_WARNING(message, ...) printf("[WARNING] (%s:%d) " message, __FILE__, __LINE__, ##__VA_ARGS__)
 
-typedef uint32_t shandle_t;
+typedef uintptr_t vhandle_t;
 typedef float vec3_t[3];
 typedef float vec4_t[4];
 typedef vec4_t mat4_t[4];

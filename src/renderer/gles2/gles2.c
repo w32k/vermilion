@@ -14,7 +14,7 @@ struct renderpipeline {
     int projectionUniform;
     int transformUniform;
     int viewUniform;
-    shandle_t textureArray;
+    uint32_t textureArray;
 };
 
 static struct renderpipeline g_pipeline3D = {0};
@@ -136,7 +136,7 @@ EXIT1:
 }
 
 bool rndr_create(){
-    stbi_set_flip_vertically_on_load(true);
+    //stbi_set_flip_vertically_on_load(true);
     #ifdef WINDOW_SDL3
     if(gladLoadGLES2((GLADloadfunc)SDL_GL_GetProcAddress) == 0){
         DEBUG_FAIL("couldn't initialize GLAD\n");
@@ -202,108 +202,65 @@ void rndr_begin_3d(camera_t* camera){
 }
 
 
-void rndr_draw_vertices_with_indices_3d(renderobject_t* object){
+void rndr_draw_vertices_with_indices_3d(renderobject_t* object, vhandle_t textureID){
     mat4_t result;
     glm_translate_make(result, object->position);
     glm_rotate(result, object->rotationAngle * (M_PI / 180.0f), object->rotation);
     glm_scale(result, object->scale);
     glUniformMatrix4fv(g_pipeline3D.transformUniform, 1, GL_FALSE, (const float*)result);
 
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 10 * sizeof(float), object->vertices);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 9 * sizeof(float), object->vertices);
     glEnableVertexAttribArray(0);
-    glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 10 * sizeof(float), (void*)((uintptr_t)object->vertices + (3 * sizeof(float))));
+    glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 9 * sizeof(float), (void*)((uintptr_t)object->vertices + (3 * sizeof(float))));
     glEnableVertexAttribArray(1);
-    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, 10 * sizeof(float), (void*)((uintptr_t)object->vertices + (5 * sizeof(float))));
+    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, 9 * sizeof(float), (void*)((uintptr_t)object->vertices + (5 * sizeof(float))));
     glEnableVertexAttribArray(2);
-    glVertexAttribPointer(3, 1, GL_FLOAT, GL_FALSE, 10 * sizeof(float), (void*)((uintptr_t)object->vertices + (9 * sizeof(float))));
+    glVertexAttribPointer(3, 2, GL_FLOAT, GL_FALSE, 9 * sizeof(float), (void*)((uintptr_t)object->vertices + (9 * sizeof(float))));
     glEnableVertexAttribArray(3);
-
+    glBindTexture(GL_TEXTURE_2D, (uint32_t)textureID);
     glActiveTexture(GL_TEXTURE0);
     glDrawElements(GL_TRIANGLE_STRIP, object->amountOfIndices, GL_UNSIGNED_INT, object->indices);
 }
 
-void rndr_draw_vertices_3d(renderobject_t* object){
+void rndr_draw_vertices_3d(renderobject_t* object, vhandle_t textureID){
     mat4_t result;
     glm_translate_make(result, object->position);
     glm_rotate(result, RADIAN(object->rotationAngle), object->rotation);
     glm_scale(result, object->scale);
     glUniformMatrix4fv(g_pipeline3D.transformUniform, 1, GL_FALSE, (const float*)result);
 
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 10 * sizeof(float), object->vertices);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 9 * sizeof(float), object->vertices);
     glEnableVertexAttribArray(0);
-    glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 10 * sizeof(float), (void*)((uintptr_t)object->vertices + (3 * sizeof(float))));
+    glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 9 * sizeof(float), (void*)((uintptr_t)object->vertices + (3 * sizeof(float))));
     glEnableVertexAttribArray(1);
-    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, 10 * sizeof(float), (void*)((uintptr_t)object->vertices + (5 * sizeof(float))));
+    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, 9 * sizeof(float), (void*)((uintptr_t)object->vertices + (5 * sizeof(float))));
     glEnableVertexAttribArray(2);
-    glVertexAttribPointer(3, 1, GL_FLOAT, GL_FALSE, 10 * sizeof(float), (void*)((uintptr_t)object->vertices + (9 * sizeof(float))));
+    glVertexAttribPointer(3, 2, GL_FLOAT, GL_FALSE, 9 * sizeof(float), (void*)((uintptr_t)object->vertices + (9 * sizeof(float))));
     glEnableVertexAttribArray(3);
 
+    glBindTexture(GL_TEXTURE_2D, (uint32_t)textureID);
     glActiveTexture(GL_TEXTURE0);
     glDrawArrays(GL_TRIANGLES, 0, object->amountOfVertices);
 }
 
-
-// TODO: optimize
-shandle_t rndr_load_texture(const char* path){
-    shandle_t texture = 0;
+vhandle_t rndr_load_texture(const uint8_t* data, int width, int height){
+    uint32_t texture = 0;
     glGenTextures(1, &texture);
     glBindTexture(GL_TEXTURE_2D, texture);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-    int width, height, nrChannels;
-    uint8_t* data = stbi_load(path, &width, &height, &nrChannels, 4);
-    if(data == NULL){
-        DEBUG_INFO("can't load texture\n");
-        return 0;
-    }
-
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
     glGenerateMipmap(GL_TEXTURE_2D);
-    stbi_image_free(data);
-    return (shandle_t)texture;
+    return (vhandle_t)texture;
 }
 
-void rndr_start_texture_array_loading(){
-    glActiveTexture(GL_TEXTURE0);
-    glGenTextures(1, &g_pipeline3D.textureArray);
-    glBindTexture(GL_TEXTURE_2D_ARRAY, g_pipeline3D.textureArray);
-    glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_T, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-    glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-    glTexImage3D(GL_TEXTURE_2D_ARRAY, 0, GL_RGBA8, 16, 16, 100, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+void rndr_unload_texture(vhandle_t textureID){
+    uint32_t id = (uint32_t)textureID;
+    if(textureID != 0) glDeleteTextures(1, &id);
 }
 
-bool rndr_load_texture_to_texture_array(const char* path, unsigned int index){
-    if(path != NULL){
-        int width, height, nrChannels;
-        uint8_t* data = stbi_load(path, &width, &height, &nrChannels, 4);
-        if(data == NULL){
-            DEBUG_INFO("can't load texture\n");
-            return false;
-        }
-        if(width > 16) width = 16;
-        if(height > 16) height = 16;
-        glTexSubImage3D(GL_TEXTURE_2D_ARRAY, 0, 0, 0, index, width, height, 1, GL_RGBA, GL_UNSIGNED_BYTE, data);
-        stbi_image_free(data);
-    } else {
-        glTexSubImage3D(GL_TEXTURE_2D_ARRAY, 0, 0, 0, index, 16, 16, 1, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
-    }
-
-
-    return true;
-}
-
-void rndr_end_texture_array_loading(){
-    glGenerateMipmap(GL_TEXTURE_2D_ARRAY);
-}
-
-
-void rndr_unload_texture(shandle_t textureID){
-    if(textureID != 0) glDeleteTextures(1, &textureID);
-}
 
 void rndr_end_3d(){
     glUseProgram(0);

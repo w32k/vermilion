@@ -6,29 +6,43 @@
 #include <vermilion.h>
 
 
+typedef enum terrainres {
+    TERRAINRES_NONE,
+    TERRAINRES_STONE,
+    TERRAINRES_DIRT,
+    TERRAINRES_GRASSSIDE,
+    TERRAINRES_GRASSTOP,
+    TERRAINRES_BEDROCK,
+    TERRAINRES_COBBLESTONE,
+    TERRAINRES_SIZE
+} terrainres_t;
 
-typedef enum resourcetype {
-    RESTYPE_NONE,
-    RESTYPE_STONE_BLOCK,
-    RESTYPE_DIRT_BLOCK,
-    RESTYPE_SNOW_BLOCK,
-    RESTYPE_DIAMOND_BLOCK,
-    RESTYPE_DIAMOND_ITEM,
-    RESTYPE_DIAMOND_SWORD,
-    RESTYPE_GRASS_BLOCK_SIDE,
-    RESTYPE_GRASS_BLOCK_TOP,
-    RESTYPE_GRASS_BLOCK_OVERLAY,
-    RESTYPE_END_OF_ENUM
-} resourcetype_t;
+typedef enum atlas {
+    ATLAS_TERRAIN,
+    ATLAS_ITEMS,
+    ATLAS_SIZE
+} atlas_t;
+
+typedef struct atlasloc {
+    uint32_t x;
+    uint32_t y;
+    uint32_t width;
+    uint32_t height;
+} atlasloc_t;
+
+typedef struct atlasinfo {
+    vhandle_t texID;
+    float width;
+    float height;
+} atlasinfo_t;
 
 
-bool res_load_texture(resourcetype_t type);
-shandle_t res_get_texture(resourcetype_t type);
-void res_load_all_default_textures();
-void res_unload_all_loaded_textures();
-
-
-
-
+bool res_load_all_atlas_textures();
+void res_unload_all_atlas_textures();
+const atlasloc_t* res_get_atlasloc_from_terrainres(terrainres_t res);
+vhandle_t res_get_textureid_for_atlas(atlas_t atlas);
+int res_get_width_for_atlas(atlas_t atlas);
+int res_get_height_for_atlas(atlas_t atlas);
+const atlasinfo_t* res_get_atlasdata_for_atlas(atlas_t atlas);
 
 #endif
