@@ -8,12 +8,12 @@
 // ugly temporary function
 // will be removed when we eventually create a chunking system, so this disgusting mess of a function won't exist
 void rndr_draw_cube(vec3_t position, vec3_t scale, vec3_t rotation, float rotationAngle, atlas_t atlas, atlasloc_t loc[]){
-    (void)loc;
     const atlasinfo_t* info = res_get_atlasdata_for_atlas(atlas);
     if(info->texID == 0){
         DEBUG_FAIL("couldn't get valid texture id for atlas %d\n", atlas);
         return;
     }
+    DEBUG_INFO("%f - %f\n", info->width, info->height);
     #ifdef GRAPHICS_GLES2
     #define TEXTOPX(texX) ((loc[(texX)].x + loc[(texX)].width) / info->width)
     #define TEXTOPY(texY) ((loc[(texY)].y + loc[(texY)].height) / info->height)
@@ -28,19 +28,19 @@ void rndr_draw_cube(vec3_t position, vec3_t scale, vec3_t rotation, float rotati
         -1.0f,  1.0f, -1.0f,        TEXBOTTOMX(0), TEXBOTTOMY(0),         1.0f, 1.0f, 1.0f, 1.0f,
         -1.0f, -1.0f, -1.0f,        TEXBOTTOMX(0), TEXTOPY(0),            1.0f, 1.0f, 1.0f, 1.0f,
 
-        -1.0f, -1.0f,  1.0f,        TEXTOPX(1),    TEXTOPY(1),            1.0f, 1.0f, 1.0f, 1.0f,
-         1.0f, -1.0f,  1.0f,        TEXBOTTOMX(1), TEXTOPY(1),            1.0f, 1.0f, 1.0f, 1.0f,
-         1.0f,  1.0f,  1.0f,        TEXBOTTOMX(1), TEXBOTTOMY(2),         1.0f, 1.0f, 1.0f, 1.0f,
-         1.0f,  1.0f,  1.0f,        TEXBOTTOMX(1), TEXBOTTOMY(2),         1.0f, 1.0f, 1.0f, 1.0f,
-        -1.0f,  1.0f,  1.0f,        TEXTOPX(1),    TEXBOTTOMY(2),         1.0f, 1.0f, 1.0f, 1.0f,
-        -1.0f, -1.0f,  1.0f,        TEXTOPX(1),    TEXTOPY(1),            1.0f, 1.0f, 1.0f, 1.0f,
+        -1.0f,  1.0f,  1.0f,        TEXBOTTOMX(1), TEXBOTTOMY(1),         1.0f, 1.0f, 1.0f, 1.0f,
+        -1.0f,  1.0f, -1.0f,        TEXTOPX(1),    TEXBOTTOMY(1),         1.0f, 1.0f, 1.0f, 1.0f,
+        -1.0f, -1.0f, -1.0f,        TEXTOPX(1),    TEXTOPY(1),            1.0f, 1.0f, 1.0f, 1.0f,
+        -1.0f, -1.0f, -1.0f,        TEXTOPX(1),    TEXTOPY(1),            1.0f, 1.0f, 1.0f, 1.0f,
+        -1.0f, -1.0f,  1.0f,        TEXBOTTOMX(1), TEXTOPY(1),            1.0f, 1.0f, 1.0f, 1.0f,
+        -1.0f,  1.0f,  1.0f,        TEXBOTTOMX(1), TEXBOTTOMY(1),         1.0f, 1.0f, 1.0f, 1.0f,
 
-        -1.0f,  1.0f,  1.0f,        TEXBOTTOMX(2), TEXBOTTOMY(2),         1.0f, 1.0f, 1.0f, 1.0f,
-        -1.0f,  1.0f, -1.0f,        TEXTOPX(2),    TEXBOTTOMY(2),         1.0f, 1.0f, 1.0f, 1.0f,
-        -1.0f, -1.0f, -1.0f,        TEXTOPX(2),    TEXTOPY(2),            1.0f, 1.0f, 1.0f, 1.0f,
-        -1.0f, -1.0f, -1.0f,        TEXTOPX(2),    TEXTOPY(2),            1.0f, 1.0f, 1.0f, 1.0f,
-        -1.0f, -1.0f,  1.0f,        TEXBOTTOMX(2), TEXTOPY(2),            1.0f, 1.0f, 1.0f, 1.0f,
-        -1.0f,  1.0f,  1.0f,        TEXBOTTOMX(2), TEXBOTTOMY(2),         1.0f, 1.0f, 1.0f, 1.0f,
+        -1.0f, -1.0f,  1.0f,        TEXTOPX(2),    TEXTOPY(2),            1.0f, 1.0f, 1.0f, 1.0f,
+         1.0f, -1.0f,  1.0f,        TEXBOTTOMX(2), TEXTOPY(2),            1.0f, 1.0f, 1.0f, 1.0f,
+         1.0f,  1.0f,  1.0f,        TEXBOTTOMX(2), TEXBOTTOMY(2),         1.0f, 1.0f, 1.0f, 1.0f,
+         1.0f,  1.0f,  1.0f,        TEXBOTTOMX(2), TEXBOTTOMY(2),         1.0f, 1.0f, 1.0f, 1.0f,
+        -1.0f,  1.0f,  1.0f,        TEXTOPX(2),    TEXBOTTOMY(2),         1.0f, 1.0f, 1.0f, 1.0f,
+        -1.0f, -1.0f,  1.0f,        TEXTOPX(2),    TEXTOPY(2),            1.0f, 1.0f, 1.0f, 1.0f,
 
          1.0f,  1.0f,  1.0f,        TEXTOPX(3),    TEXBOTTOMY(3),         1.0f, 1.0f, 1.0f, 1.0f,
          1.0f,  1.0f, -1.0f,        TEXBOTTOMX(3), TEXBOTTOMY(3),         1.0f, 1.0f, 1.0f, 1.0f,
@@ -84,7 +84,7 @@ void rndr_draw_texture(vec3_t position, vec3_t scale, vec3_t rotation, float rot
 
     #ifdef GRAPHICS_GLES2
     float topX = (loc.x + loc.width) / info->width;
-    float topY = (loc.y + loc.width) / info->height;
+    float topY = (loc.y + loc.height) / info->height;
     float bottomX = (loc.x) / info->width;
     float bottomY = (loc.y) / info->height;
     #endif

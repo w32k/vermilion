@@ -62,6 +62,14 @@ int main(){
     if(result == false){
         DEBUG_FAIL("at least one atlas texture fail to load, check message above\n");
     }
+    atlasloc_t grassTextures[] = {
+        {48, 0, 16, 16}, {48, 0, 16, 16}, {48, 0, 16, 16},
+        {48, 0, 16, 16}, {32, 0, 16, 16}, {0, 0, 16, 16}
+    };
+    atlasloc_t stoneTextures[] = {
+        {0, 16, 16, 16}, {x: 48, y:96, width: 16, height: 16}, {0, 16, 16, 16},
+        {0, 16, 16, 16}, {0, 16, 16, 16}, {0, 16, 16, 16}
+    };
 
     win_lock_mouse();
     while(!win_should_close()){
@@ -74,13 +82,11 @@ int main(){
         }
         rndr_begin_3d(&camera);
 
-        atlasloc_t textures[] = {
-            {48, 0, 16, 16}, {48, 0, 16, 16}, {48, 0, 16, 16},
-            {48, 0, 16, 16}, {32, 0, 16, 16}, {0, 0, 16, 16}
-        };
 
-        rndr_draw_cube((vec3_t){0, 0, 0}, (vec3_t){0.5f, 0.5f, 0.5f}, (vec3_t){1.0f, 1.0f, 1.0f}, 0, ATLAS_TERRAIN, textures);
-        //rndr_draw_texture2((vec3_t){0, 0, 0}, (vec3_t){0.5f, 0.5f, 0.5f}, (vec3_t){1.0f, 1.0f, 1.0f}, 0, ATLAS_TERRAIN, (atlasloc_t){48, 0, 16, 16});
+
+        rndr_draw_cube((vec3_t){0, 0, 0}, (vec3_t){0.5f, 0.5f, 0.5f}, (vec3_t){1.0f, 1.0f, 1.0f}, 0, ATLAS_TERRAIN, grassTextures);
+        rndr_draw_cube((vec3_t){1, 0, 0}, (vec3_t){0.5f, 0.5f, 0.5f}, (vec3_t){1.0f, 1.0f, 1.0f}, 0, ATLAS_TERRAIN, stoneTextures);
+        //rndr_draw_texture((vec3_t){0, 1, 0}, (vec3_t){0.5f, 0.5f, 0.5f}, (vec3_t){1.0f, 1.0f, 1.0f}, 0, ATLAS_TERRAIN, (atlasloc_t){48, 96, 16, 16});
 
         //rndr_draw_texture((vec3_t){0, 0, 0}, (vec3_t){0.5f, 0.5f, 0.5f}, (vec3_t){1.0f, 1.0f, 1.0f}, 0, ATLAS_TERRAIN, (atlasloc_t){0, 0, 16, 16});
 
