@@ -53,8 +53,8 @@ int main(){
         return -1;
     }
     camera_t camera = {
-        {0.0f, 0.0f, -3.0f},
-        {0.0f, 0.0f, 1.0f},
+        {0.0f, 0.0f, 3.0f},
+        {0.0f, 0.0f, -1.0f},
         {0.0f, 1.0f, 0.0f},
         90.0f, 0.0f, 0.0f
     };
@@ -75,11 +75,12 @@ int main(){
         rndr_begin_3d(&camera);
 
         atlasloc_t textures[] = {
-            {32,0,16,16}, {32,0,16,16}, {32,0,16,16},
-            {32,0,16,16}, {48,0,16,16}, {16,0,16,16}
+            {48, 0, 16, 16}, {48, 0, 16, 16}, {48, 0, 16, 16},
+            {48, 0, 16, 16}, {32, 0, 16, 16}, {0, 0, 16, 16}
         };
 
         rndr_draw_cube((vec3_t){0, 0, 0}, (vec3_t){0.5f, 0.5f, 0.5f}, (vec3_t){1.0f, 1.0f, 1.0f}, 0, ATLAS_TERRAIN, textures);
+        //rndr_draw_texture2((vec3_t){0, 0, 0}, (vec3_t){0.5f, 0.5f, 0.5f}, (vec3_t){1.0f, 1.0f, 1.0f}, 0, ATLAS_TERRAIN, (atlasloc_t){48, 0, 16, 16});
 
         //rndr_draw_texture((vec3_t){0, 0, 0}, (vec3_t){0.5f, 0.5f, 0.5f}, (vec3_t){1.0f, 1.0f, 1.0f}, 0, ATLAS_TERRAIN, (atlasloc_t){0, 0, 16, 16});
 

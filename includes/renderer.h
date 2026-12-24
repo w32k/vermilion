@@ -49,8 +49,8 @@ void rndr_end_texture_array_loading();
 void rndr_destroy();
 
 void rndr_draw_cube(vec3_t position, vec3_t scale, vec3_t rotation, float rotationAngle, atlas_t atlas, atlasloc_t location[]);
-void rndr_draw_texture(vec3_t position, vec3_t scale, vec3_t rotation, float rotationAngle, atlas_t atlas, atlasloc_t location);
-void rndr_draw_texture2(vec3_t position, vec3_t scale, vec3_t rotation, float rotationAngle, atlas_t atlas, atlasloc_t location);
+void rndr_draw_texture(vec3_t position, vec3_t scale, vec3_t rotation, float rotationAngle, atlas_t atlas, atlasloc_t loc);
+void rndr_draw_texture2(vec3_t position, vec3_t scale, vec3_t rotation, float rotationAngle, atlas_t atlas, atlasloc_t loc);
 
 
 

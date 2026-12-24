@@ -198,6 +198,7 @@ void rndr_begin_3d(camera_t* camera){
     glm_mat4_identity(view);
     glm_vec3_add(camera->position, camera->target, eyePlusCenter);
     glm_lookat(camera->position, eyePlusCenter, camera->up, view);
+    //glm_scale(view, (vec3){1.0f, -1.0f, 1.0f});
     glUniformMatrix4fv(g_pipeline3D.viewUniform, 1, GL_FALSE, (const float*)view);
 }
 

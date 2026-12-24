@@ -8,16 +8,15 @@
 
 static const char* atlasPaths[] = {
     [ATLAS_TERRAIN] = "assets/terrain.png",
-    [ATLAS_ITEMS] = "assets/items.png"
 };
 
 static const atlasloc_t terrainResAtlasLoc[] = {
-    [TERRAINRES_STONE] = {0, 0, 16, 16},
-    [TERRAINRES_DIRT] = {16, 0, 16, 16},
-    [TERRAINRES_GRASSSIDE] = {32, 0, 16, 16},
-    [TERRAINRES_GRASSTOP] = {48, 0, 16, 16},
-    [TERRAINRES_BEDROCK] = {64, 0, 16, 16},
-    [TERRAINRES_COBBLESTONE] = {80, 0, 16, 16},
+    [TERRAINRES_STONE] = {16, 0, 16, 16},
+    [TERRAINRES_DIRT] = {32, 0, 16, 16},
+    [TERRAINRES_GRASSSIDE] = {48, 0, 16, 16},
+    [TERRAINRES_GRASSTOP] = {0, 0, 16, 16},
+    [TERRAINRES_BEDROCK] = {16, 16, 16, 16},
+    [TERRAINRES_COBBLESTONE] = {0, 16, 16, 16},
 };
 
 static atlasinfo_t atlasInfo[ATLAS_SIZE] = {0};

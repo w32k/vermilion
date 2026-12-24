@@ -19,7 +19,6 @@ typedef enum terrainres {
 
 typedef enum atlas {
     ATLAS_TERRAIN,
-    ATLAS_ITEMS,
     ATLAS_SIZE
 } atlas_t;
 
